@@ -828,7 +828,7 @@ function updatePreview(){
     ? ar(rows)+' صف × '+ar(cols)+' عمود'
     : ar(cols)+' أعمدة و '+ar(rows)+' صفوف (آخر صف فيه '+ar(last)+(last===1?' خانة':' خانات')+')';
   btn.disabled=false;
-  p.innerHTML='اللوحة هتطلع <b>'+ar(sol.n)+' خانة</b> ('+layout+') بفئات <b>'+notesTxt+' '+sym+'</b>. كل خانة فئة من دول أو مجموع ٢–٣ منها، والمجموع بالظبط <b>'+fmt(v.total)+' '+sym+'</b>.';
+  p.innerHTML='اللوحة هتطلع <b>'+ar(sol.n)+' خانة</b> في '+layout+' بفئات <b>'+notesTxt+' '+sym+'</b>. كل خانة فئة من دول أو مجموع ٢–٣ منها، والمجموع بالظبط <b>'+fmt(v.total)+' '+sym+'</b>.';
 }
 function openCreate(){
   editing=null;
