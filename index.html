@@ -209,10 +209,127 @@ h1,h2{margin:0}
 .row .ghost{flex:1;border:1px solid rgba(120,80,45,.25);background:#FFF6E9;color:#6B4726;border-radius:13px;padding:13px;font-size:14px;font-weight:700;cursor:pointer}
 .row .primary{flex:1.6;border:0;border-radius:13px;padding:13px;font-size:14.5px;font-weight:800;color:#FFF9EF;cursor:pointer;background:linear-gradient(160deg,#C08134,#A2651F);box-shadow:0 10px 18px -12px rgba(120,70,20,.9)}
 .row .primary:disabled{opacity:.45;box-shadow:none}
+
+/* ---------- theme switch ---------- */
+.themebar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 2px 12px}
+.tlab{font-size:11.5px;font-weight:700;color:var(--muted)}
+.tchips{display:flex;gap:4px;background:rgba(120,80,45,.09);padding:3px;border-radius:11px}
+.tchips button{border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;padding:6px 10px;border-radius:9px;cursor:pointer;font-family:inherit}
+.tchips button.on{background:#FFF9EF;color:#6B4726;box-shadow:0 1px 2px rgba(90,55,25,.18)}
+.chips.notes button{min-width:44px}
+
+/* ---------- theme: ليلي ---------- */
+[data-theme="night"]{--ink:#EFE3D2;--ink2:#E7D6BE;--muted:#A7937C;--card:#221B15;--line:rgba(240,220,190,.14)}
+[data-theme="night"] body{background:radial-gradient(130% 70% at 50% -10%,#241D17 0%,#1A1511 45%,#120F0C 100%);color:var(--ink)}
+[data-theme="night"] .back{background:#2A2119;color:#E7D6BE;box-shadow:0 1px 0 rgba(0,0,0,.5),0 6px 14px -10px #000}
+[data-theme="night"] .stats{background:#221B15;box-shadow:0 1px 0 rgba(0,0,0,.5),0 14px 28px -22px #000}
+[data-theme="night"] .stat b{color:#F3E7D4}
+[data-theme="night"] .stat.saved b{color:#E9B872}
+[data-theme="night"] .bar{background:#33291F}
+[data-theme="night"] .board{
+  background:
+    repeating-linear-gradient(91deg,rgba(255,220,170,.035) 0 2px,rgba(0,0,0,0) 2px 8px),
+    repeating-linear-gradient(89deg,rgba(0,0,0,.14) 0 1px,rgba(0,0,0,0) 1px 13px),
+    linear-gradient(158deg,#3B2E22 0%,#33291F 42%,#2B231A 74%,#241D16 100%);
+  border-color:rgba(255,210,150,.16);
+  box-shadow:0 24px 44px -24px #000,0 2px 0 rgba(255,220,170,.06) inset,0 -4px 0 rgba(0,0,0,.4) inset;
+}
+[data-theme="night"] .board::after{border-color:rgba(255,220,170,.09)}
+[data-theme="night"] .bhead{border-bottom-color:rgba(255,215,160,.14)}
+[data-theme="night"] .bname{color:#C7AE8E}
+[data-theme="night"] .goal b{color:#F6E8D2;text-shadow:0 1px 0 rgba(0,0,0,.6)}
+[data-theme="night"] .goal small{color:#B29A7C}
+[data-theme="night"] .jar{opacity:.8}
+[data-theme="night"] .cell{background:rgba(255,225,180,.03)}
+[data-theme="night"] .cell .amt{color:#F0DEC4;text-shadow:0 1px 0 rgba(0,0,0,.55)}
+[data-theme="night"] .cell:active{background:rgba(255,215,160,.1)}
+[data-theme="night"] .cell.on{background:rgba(0,0,0,.26)}
+[data-theme="night"] .cell.on .amt{color:rgba(240,222,196,.38);text-shadow:none}
+[data-theme="night"] .strike path{stroke:#F0DEC4}
+[data-theme="night"] .banner{background:rgba(255,235,205,.1);color:#F3E2C8;border-color:rgba(255,215,160,.18)}
+[data-theme="night"] .bcard{background:repeating-linear-gradient(91deg,rgba(255,220,170,.03) 0 2px,rgba(0,0,0,0) 2px 9px),linear-gradient(160deg,#3A2D21,#31271D 60%,#2A211A);border-color:rgba(255,210,150,.15);box-shadow:0 12px 24px -18px #000,0 1px 0 rgba(255,220,170,.05) inset}
+[data-theme="night"] .bcard h2{color:#F3E7D4}
+[data-theme="night"] .bcard .nums b{color:#F6E8D2;text-shadow:none}
+[data-theme="night"] .bcard .nums span,[data-theme="night"] .bcard .bmeta{color:#B29A7C}
+[data-theme="night"] .minibar{background:rgba(0,0,0,.4)}
+[data-theme="night"] .del{background:rgba(255,235,205,.08);color:#D8BE9C}
+[data-theme="night"] .confirm{background:rgba(255,240,215,.94);color:#4A3520}
+[data-theme="night"] .mini.no{background:#E7D6BE;color:#4A3520}
+[data-theme="night"] .empty{background:#221B15;box-shadow:0 1px 0 rgba(0,0,0,.5),0 14px 28px -24px #000}
+[data-theme="night"] .sheet{background:rgba(0,0,0,.62)}
+[data-theme="night"] .card{background:#1D1712;box-shadow:0 -12px 40px #000}
+[data-theme="night"] .card h2{color:#F3E7D4}
+[data-theme="night"] .f input{background:#241D16;border-color:rgba(255,215,160,.18);color:#F3E7D4}
+[data-theme="night"] .f input:focus{border-color:#C99A54;box-shadow:0 0 0 3px rgba(201,154,84,.18)}
+[data-theme="night"] .chips button{background:#241D16;border-color:rgba(255,215,160,.18);color:#D9C3A2}
+[data-theme="night"] .chips button.on{background:#C08134;border-color:#C08134;color:#1D1712}
+[data-theme="night"] .preview{background:#241D16;color:#D9C3A2}
+[data-theme="night"] .preview b{color:#F6E8D2}
+[data-theme="night"] .row .ghost{background:#241D16;border-color:rgba(255,215,160,.18);color:#D9C3A2}
+[data-theme="night"] .themebar .tchips{background:rgba(255,235,205,.08)}
+[data-theme="night"] .themebar .tchips button{color:#B29A7C}
+[data-theme="night"] .themebar .tchips button.on{background:#C08134;color:#1D1712;box-shadow:none}
+
+/* ---------- theme: نهار ---------- */
+[data-theme="day"]{--ink:#1F2933;--ink2:#2C3A47;--muted:#6B7A88;--card:#FFFFFF;--line:rgba(20,40,60,.1)}
+[data-theme="day"] body{background:linear-gradient(180deg,#FAFBFC 0%,#F0F3F6 100%);color:var(--ink)}
+[data-theme="day"] .back{background:#fff;color:#2C3A47;box-shadow:0 1px 2px rgba(20,40,60,.1),0 6px 14px -10px rgba(20,40,60,.3)}
+[data-theme="day"] .stats{background:#fff;box-shadow:0 1px 2px rgba(20,40,60,.08),0 14px 28px -22px rgba(20,40,60,.35)}
+[data-theme="day"] .stat b{color:#1F2933}
+[data-theme="day"] .stat.saved b{color:#0F7A5A}
+[data-theme="day"] .bar{background:#E3E9EF}
+[data-theme="day"] .bar i{background:linear-gradient(90deg,#39B98A,#0F7A5A)}
+[data-theme="day"] .board{background:#fff;border:1px solid #E1E7ED;box-shadow:0 1px 2px rgba(20,40,60,.06),0 24px 44px -30px rgba(20,40,60,.45)}
+[data-theme="day"] .board::after{border-color:rgba(20,40,60,.06)}
+[data-theme="day"] .bhead{border-bottom-color:#E7EDF2}
+[data-theme="day"] .bname{color:#6B7A88}
+[data-theme="day"] .goal b{color:#12202C;text-shadow:none}
+[data-theme="day"] .goal small{color:#6B7A88}
+[data-theme="day"] .grid{gap:2px}
+[data-theme="day"] .cell{background:#F5F8FA;border-radius:8px}
+[data-theme="day"] .cell .amt{color:#243442;text-shadow:none}
+[data-theme="day"] .cell:active{background:#E4EBF1}
+[data-theme="day"] .cell.on{background:#E6EDF2}
+[data-theme="day"] .cell.on .amt{color:#9FB0BE;text-shadow:none}
+[data-theme="day"] .strike path{stroke:#0F7A5A}
+[data-theme="day"] .banner{background:#F0F7F4;color:#0F7A5A;border-color:#D6E9E1}
+[data-theme="day"] .bcard{background:#fff;border-color:#E1E7ED;box-shadow:0 1px 2px rgba(20,40,60,.06),0 12px 24px -18px rgba(20,40,60,.35)}
+[data-theme="day"] .bcard h2{color:#12202C}
+[data-theme="day"] .bcard .nums b{color:#12202C;text-shadow:none}
+[data-theme="day"] .bcard .nums span,[data-theme="day"] .bcard .bmeta{color:#6B7A88}
+[data-theme="day"] .minibar{background:#E7EDF2}
+[data-theme="day"] .minibar i{background:linear-gradient(90deg,#39B98A,#0F7A5A)}
+[data-theme="day"] .del{background:#F1F5F8;color:#6B7A88}
+[data-theme="day"] .confirm{background:#F7FAFC;color:#12202C}
+[data-theme="day"] .mini.no{background:#E7EDF2;color:#2C3A47}
+[data-theme="day"] .newbtn{background:linear-gradient(160deg,#16A177,#0B6E4F);box-shadow:0 12px 22px -14px rgba(11,110,79,.55)}
+[data-theme="day"] .empty{background:#fff;box-shadow:0 1px 2px rgba(20,40,60,.06),0 14px 28px -24px rgba(20,40,60,.3)}
+[data-theme="day"] .sheet{background:rgba(20,40,60,.34)}
+[data-theme="day"] .card{background:#fff}
+[data-theme="day"] .card h2{color:#12202C}
+[data-theme="day"] .f input{background:#F8FAFC;border-color:#DCE4EB;color:#12202C}
+[data-theme="day"] .f input:focus{border-color:#0F7A5A;box-shadow:0 0 0 3px rgba(15,122,90,.14)}
+[data-theme="day"] .chips button{background:#F5F8FA;border-color:#DCE4EB;color:#2C3A47}
+[data-theme="day"] .chips button.on{background:#0F7A5A;border-color:#0F7A5A;color:#fff}
+[data-theme="day"] .preview{background:#F3F7F9;color:#3B4B59}
+[data-theme="day"] .preview b{color:#12202C}
+[data-theme="day"] .row .ghost{background:#F5F8FA;border-color:#DCE4EB;color:#2C3A47}
+[data-theme="day"] .row .primary{background:linear-gradient(160deg,#16A177,#0B6E4F);box-shadow:0 10px 18px -12px rgba(11,110,79,.5)}
+[data-theme="day"] .themebar .tchips{background:rgba(20,40,60,.07)}
+[data-theme="day"] .themebar .tchips button{color:#6B7A88}
+[data-theme="day"] .themebar .tchips button.on{background:#0F7A5A;color:#fff;box-shadow:none}
 </style>
 </head>
 <body>
 <div class="app">
+  <div class="themebar">
+    <span class="tlab">الشكل</span>
+    <div class="tchips" id="themeChips">
+      <button type="button" data-theme="wood">خشبي</button>
+      <button type="button" data-theme="night">ليلي</button>
+      <button type="button" data-theme="day">نهار</button>
+    </div>
+  </div>
 
   <!-- ============ HOME ============ -->
   <section id="viewHome" class="view">
@@ -240,14 +357,14 @@ h1,h2{margin:0}
       <div class="stat"><span class="k">فاضل</span><b id="sLeft">٠</b></div>
     </div>
     <div class="bar"><i id="barFill"></i></div>
-    <div class="meta"><span id="mPct">٠٪</span><span id="mCells">٠ من ٠ خانة</span></div>
+    <div class="meta"><span id="mCur">ج.م</span><span id="mPct">٠٪</span><span id="mCells">٠ من ٠ خانة</span></div>
 
     <div class="board" id="board">
       <div class="confetti" id="confetti"></div>
       <div class="bhead">
         <div>
           <div class="bname" id="bName">تحدي</div>
-          <div class="goal"><b id="bGoal">٠</b><small>ج.م</small></div>
+          <div class="goal"><b id="bGoal">٠</b><small id="bCur">ج.م</small></div>
         </div>
         <svg class="jar" viewBox="0 0 48 48" aria-hidden="true">
           <ellipse cx="24" cy="43" rx="13" ry="2.6" fill="rgba(86,52,22,.18)"/>
@@ -269,7 +386,7 @@ h1,h2{margin:0}
 <div class="sheet" id="sheet" hidden>
   <form class="card" id="createForm" autocomplete="off">
     <h2 id="sheetTitle">تحدي جديد</h2>
-    <p class="lead" id="sheetLead">حدد المبلغ الكلي والفئة، وإحنا نوزع الأرقام على اللوحة.</p>
+    <p class="lead" id="sheetLead">اختار العملة والفئات والمبلغ، وإحنا نوزع فئات حقيقية على اللوحة.</p>
 
     <label class="f"><span>اسم التحدي</span>
       <input id="fName" type="text" maxlength="40" placeholder="تحدي ١٠٬٠٠٠">
@@ -284,17 +401,23 @@ h1,h2{margin:0}
       <button type="button" data-total="20000">٢٠٬٠٠٠</button>
     </div>
 
-    <div class="two">
-      <label class="f"><span>أقل فئة</span><input id="fLo" inputmode="numeric" placeholder="٥٠"></label>
-      <label class="f"><span>أكبر فئة</span><input id="fHi" inputmode="numeric" placeholder="٢٠٠"></label>
-    </div>
-    <div class="chips" id="rangeChips">
-      <button type="button" data-lo="50" data-hi="200">٥٠ – ٢٠٠</button>
-      <button type="button" data-lo="100" data-hi="500">١٠٠ – ٥٠٠</button>
-      <button type="button" data-lo="200" data-hi="1000">٢٠٠ – ١٬٠٠٠</button>
+    <div class="f">
+      <span>العملة</span>
+      <div class="chips" id="curChips">
+        <button type="button" data-cur="egp">جنيه مصري</button>
+        <button type="button" data-cur="usd">دولار أمريكي</button>
+        <button type="button" data-cur="eur">يورو</button>
+        <button type="button" data-cur="sar">ريال سعودي</button>
+        <button type="button" data-cur="aed">درهم إماراتي</button>
+      </div>
     </div>
 
-    <p class="preview" id="preview">اللوحة هتطلع <b>١٠٠ خانة</b>، كل خانة من ٥٠ لـ ٢٠٠ ج.م.</p>
+    <div class="f">
+      <span>الفئات اللي بتحوش بيها</span>
+      <div class="chips notes" id="noteChips"></div>
+    </div>
+
+    <p class="preview" id="preview">اللوحة هتطلع <b>١٠٠ خانة</b>.</p>
     <p class="err" id="err" hidden></p>
 
     <div class="row">
@@ -325,51 +448,209 @@ function num(v){
   return isFinite(n)?n:NaN;
 }
 
-/* ---------- board generation ---------- */
-function cellCount(total,lo,hi){
-  var mean=lo+(hi-lo)/3;
-  var n=Math.round(total/mean);
-  if(!isFinite(n)||n<1)n=1;
-  if(n*lo>total)n=Math.max(1,Math.floor(total/lo));
-  if(n*hi<total)n=Math.ceil(total/hi);
-  return Math.max(1,n);
+/* ---------- currencies & real denominations ---------- */
+var CUR={
+  egp:{name:'جنيه مصري',sym:'ج.م',notes:[5,10,20,50,100,200]},
+  usd:{name:'دولار أمريكي',sym:'$',notes:[1,5,10,20,50,100]},
+  eur:{name:'يورو',sym:'€',notes:[5,10,20,50,100,200]},
+  sar:{name:'ريال سعودي',sym:'ر.س',notes:[1,5,10,50,100,500]},
+  aed:{name:'درهم إماراتي',sym:'د.إ',notes:[5,10,20,50,100,200,500]}
+};
+var CURKEYS=['egp','usd','eur','sar','aed'];
+var INF=65535;
+function curOf(b){return CUR[(b&&b.cur)]||CUR.egp;}
+function symOf(b){return curOf(b).sym;}
+function gcd2(a,b){while(b){var t=a%b;a=b;b=t;}return a;}
+function gcdAll(ns){var g=ns[0],i;for(i=1;i<ns.length;i++)g=gcd2(g,ns[i]);return g;}
+function noteSums(ns){
+  var seen={},i,j,k,L=ns.length;
+  for(i=0;i<L;i++){
+    seen[ns[i]]=1;
+    for(j=i;j<L;j++){
+      seen[ns[i]+ns[j]]=1;
+      for(k=j;k<L;k++)seen[ns[i]+ns[j]+ns[k]]=1;
+    }
+  }
+  return Object.keys(seen).map(Number).sort(function(a,b){return a-b;});
 }
-function genCells(total,lo,hi){
-  var n=cellCount(total,lo,hi);
-  var span=hi-lo;
-  var step=span>=120?10:(span>=40?5:1);
-  var maxK=Math.max(1,Math.floor(span/step));
-  var base=lo*n;
-  var K=Math.floor((total-base)/step);
-  if(K<0)K=0;
-  var cap=maxK*n;
-  if(K>cap)K=cap;
-  var ks=[],caps=[],i;
-  for(i=0;i<n;i++){ks[i]=0;caps[i]=maxK;}
-  var left=K,guard=0,chunk=Math.max(1,Math.round(K/n));
-  while(left>0&&guard++<600000){
-    i=Math.floor(Math.random()*n);
-    if(caps[i]<=0)continue;
-    var take=1+Math.floor(Math.random()*chunk*1.8);
-    if(take>caps[i])take=caps[i];
-    if(take>left)take=left;
-    ks[i]+=take;caps[i]-=take;left-=take;
+function minCoins(R,coins){
+  var dp=new Uint16Array(R+1),r,c,best,v,co;
+  for(r=0;r<=R;r++)dp[r]=INF;
+  dp[0]=0;
+  for(r=1;r<=R;r++){
+    best=INF;
+    for(c=0;c<coins.length;c++){
+      co=coins[c];
+      if(co>r)break;
+      v=dp[r-co];
+      if(v>=INF)continue;
+      if(v+1<best)best=v+1;
+    }
+    dp[r]=best;
   }
-  var cells=[];
-  for(i=0;i<n;i++)cells.push({a:lo+ks[i]*step,d:false});
-  var rem=total-(base+K*step);
-  if(rem>0){
-    var idx=-1;
-    for(i=0;i<n;i++){if(cells[i].a+rem<=hi){idx=i;break;}}
-    if(idx<0){idx=0;for(i=1;i<n;i++)if(cells[i].a>cells[idx].a)idx=i;}
-    cells[idx].a+=rem;
+  return dp;
+}
+/* one plan for a given cell count: every cell gets a real note, a few get
+   upgraded to a bigger note (or, only if needed, a 2-3 note sum) so the
+   total lands exactly */
+function planFor(total,ns,n,allowSums){
+  var avg=total/n,k=-1,i;
+  for(i=0;i<ns.length;i++)if(ns[i]<=avg)k=i;
+  if(k<0)return {ok:false};
+  var base=ns[k];
+  var D=total-n*base;
+  if(D<0)return {ok:false};
+  if(D===0)return {ok:true,n:n,base:base,D:0,coins:[],dp:null};
+  var A=noteSums(ns),upS=[],upA=[];
+  for(i=k+1;i<ns.length;i++)upS.push(ns[i]-base);
+  if(!upS.length&&!allowSums)return {ok:false};
+  var maxUp=upS.length?upS[upS.length-1]:(A[A.length-1]-base);
+  if(D>n*maxUp)return {ok:false};
+  if(upS.length&&D<=600000){
+    var dp=minCoins(D,upS);
+    if(dp[D]<=n)return {ok:true,n:n,base:base,D:D,coins:upS,dp:dp};
   }
-  for(i=cells.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=cells[i];cells[i]=cells[j];cells[j]=t;}
+  if(allowSums&&D<=400000){
+    for(i=0;i<A.length;i++)if(A[i]>base)upA.push(A[i]-base);
+    if(upA.length){
+      var dp2=minCoins(D,upA);
+      if(dp2[D]<=n)return {ok:true,n:n,base:base,D:D,coins:upA,dp:dp2};
+    }
+  }
+  return {ok:false};
+}
+function solveBoard(total,ns){
+  var g=gcdAll(ns);
+  if(!isFinite(total)||total<=0||total%g!==0)return null;
+  var m=ns[0],maxN=Math.min(300,Math.floor(total/m));
+  if(maxN<4)return null;
+  var A=noteSums(ns),maxA=A[A.length-1];
+  var mid=(m+ns[ns.length-1])/2;
+  var cands=[],n,avg,sc;
+  for(n=4;n<=maxN;n++){
+    if(total>n*maxA||total<n*m)continue;
+    avg=total/n;
+    sc=Math.abs(avg-mid)/mid;
+    if(n<16)sc+=(16-n)*0.4;
+    if(n>120)sc+=(n-120)*0.5;
+    cands.push({n:n,sc:sc});
+  }
+  cands.sort(function(a,b){return a.sc-b.sc;});
+  var i,plan,pass,tries;
+  for(pass=0;pass<2;pass++){
+    tries=0;
+    for(i=0;i<cands.length;i++){
+      if(pass===1&&tries>=10)break;
+      plan=planFor(total,ns,cands[i].n,pass===1);
+      if(pass===1)tries++;
+      if(plan.ok){plan.score=cands[i].sc;return plan;}
+    }
+  }
+  return null;
+}
+function fillCells(total,ns,plan){
+  var n=plan.n,base=plan.base,D=plan.D,dp=plan.dp,coins=plan.coins;
+  var rem=D,incs=[],i,c,d,r2,left,target,cand,w,wsum,pick,acc,chosen,ww;
+  for(i=0;i<n;i++){
+    left=n-i;
+    if(rem<=0){incs.push(0);continue;}
+    if(left===1){incs.push(rem);rem=0;continue;}
+    target=rem/left;cand=[];w=[];wsum=0;
+    for(c=0;c<coins.length;c++){
+      d=coins[c];
+      if(d>rem)break;
+      r2=rem-d;
+      if(r2>=dp.length)continue;
+      if(dp[r2]>left-1)continue;
+      ww=1/(1+Math.abs(d-target));
+      cand.push(d);w.push(ww);wsum+=ww;
+    }
+    if(dp[rem]<=left-1){ww=0.85/(1+Math.abs(target));cand.push(0);w.push(ww);wsum+=ww;}
+    if(!cand.length)return null;
+    pick=Math.random()*wsum;acc=0;chosen=cand[cand.length-1];
+    for(c=0;c<cand.length;c++){acc+=w[c];if(pick<=acc){chosen=cand[c];break;}}
+    incs.push(chosen);rem-=chosen;
+  }
+  if(rem!==0)return null;
+  var cells=incs.map(function(d){return {a:base+d,d:false};});
+  var sum=0;
+  for(i=0;i<cells.length;i++)sum+=cells[i].a;
+  if(sum!==total)return null;
+  for(i=cells.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=cells[i];cells[i]=cells[j];cells[j]=t;}
   return cells;
 }
-function newBoard(name,total,lo,hi){
+function makeCells(total,ns){
+  var plan=solveBoard(total,ns);
+  if(!plan)return null;
+  return fillCells(total,ns,plan);
+}
+function nearestTotal(total,ns){
+  var g=gcdAll(ns),k,T,cells,base=Math.round(total/g)*g;
+  for(k=1;k<=60;k++){
+    T=base+k*g;
+    cells=makeCells(T,ns);
+    if(cells)return {total:T,cells:cells};
+    T=base-k*g;
+    if(T>0){cells=makeCells(T,ns);if(cells)return {total:T,cells:cells};}
+  }
+  return null;
+}
+function newBoard(name,total,cur,notes,cells){
   return {id:'b'+Math.random().toString(36).slice(2,7)+Date.now().toString(36).slice(-4),
-          name:name,total:total,lo:lo,hi:hi,cells:genCells(total,lo,hi),made:Date.now()};
+          name:name,total:total,cur:cur,notes:notes.slice(),
+          cells:cells||makeCells(total,notes),made:Date.now()};
+}
+function fillCells(total,ns,plan){
+  var n=plan.n,base=plan.base,D=plan.D,dp=plan.dp,coins=plan.coins;
+  var rem=D,incs=[],i,c,d,r2,left,target,cand,w,wsum,pick,acc,chosen,ww;
+  for(i=0;i<n;i++){
+    left=n-i;
+    if(rem<=0){incs.push(0);continue;}
+    if(left===1){incs.push(rem);rem=0;continue;}
+    target=rem/left;cand=[];w=[];wsum=0;
+    for(c=0;c<coins.length;c++){
+      d=coins[c];
+      if(d>rem)break;
+      r2=rem-d;
+      if(r2>=dp.length)continue;
+      if(dp[r2]>left-1)continue;
+      ww=1/(1+Math.abs(d-target));
+      cand.push(d);w.push(ww);wsum+=ww;
+    }
+    if(dp[rem]<=left-1){ww=0.85/(1+Math.abs(target));cand.push(0);w.push(ww);wsum+=ww;}
+    if(!cand.length)return null;
+    pick=Math.random()*wsum;acc=0;chosen=cand[cand.length-1];
+    for(c=0;c<cand.length;c++){acc+=w[c];if(pick<=acc){chosen=cand[c];break;}}
+    incs.push(chosen);rem-=chosen;
+  }
+  if(rem!==0)return null;
+  var cells=incs.map(function(d){return {a:base+d,d:false};});
+  var sum=0;
+  for(i=0;i<cells.length;i++)sum+=cells[i].a;
+  if(sum!==total)return null;
+  for(i=cells.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=cells[i];cells[i]=cells[j];cells[j]=t;}
+  return cells;
+}
+function makeCells(total,ns){
+  var plan=solveBoard(total,ns);
+  if(!plan)return null;
+  return fillCells(total,ns,plan);
+}
+function nearestTotal(total,ns){
+  var g=gcdAll(ns),k,T,cells,base=Math.round(total/g)*g;
+  for(k=1;k<=60;k++){
+    T=base+k*g;
+    cells=makeCells(T,ns);
+    if(cells)return {total:T,cells:cells};
+    T=base-k*g;
+    if(T>0){cells=makeCells(T,ns);if(cells)return {total:T,cells:cells};}
+  }
+  return null;
+}
+function newBoard(name,total,cur,notes,cells){
+  return {id:'b'+Math.random().toString(36).slice(2,7)+Date.now().toString(36).slice(-4),
+          name:name,total:total,cur:cur,notes:notes.slice(),
+          cells:cells||makeCells(total,notes),made:Date.now()};
 }
 function findBoard(id){
   for(var i=0;i<store.boards.length;i++)if(store.boards[i].id===id)return store.boards[i];
@@ -416,7 +697,7 @@ function renderHome(){
     html+='<article class="bcard">'+
       '<div class="open" data-open="'+b.id+'" role="button" tabindex="0">'+
         '<h2>'+esc(b.name)+'</h2>'+
-        '<div class="nums"><b>'+fmt(s.saved)+'</b><span>من '+fmt(b.total)+' ج.م</span></div>'+
+        '<div class="nums"><b>'+fmt(s.saved)+'</b><span>من '+fmt(b.total)+' '+symOf(b)+'</span></div>'+
         '<div class="minibar"><i style="width:'+s.pct+'%"></i></div>'+
         '<div class="bmeta"><span>'+ar(s.done)+' من '+ar(s.total)+' خانة</span><span>'+ar(s.pct)+'٪</span></div>'+
       '</div>'+
@@ -473,7 +754,7 @@ function buildGrid(b){
     btn.className='cell'+(c.d?' on':'');
     btn.dataset.i=i;
     btn.setAttribute('aria-pressed',c.d?'true':'false');
-    btn.setAttribute('aria-label','مبلغ '+fmt(c.a)+' ج.م');
+    btn.setAttribute('aria-label','مبلغ '+fmt(c.a)+' '+symOf(b));
     var sp=document.createElement('span');
     sp.className='amt';
     sp.textContent=ar(c.a);
@@ -516,6 +797,8 @@ function openBoard(b){
   $('viewBoard').hidden=false;
   $('bName').textContent=b.name;
   $('bGoal').textContent=fmt(b.total);
+  $('bCur').textContent=symOf(b);
+  $('mCur').textContent=curOf(b).name;
   buildGrid(b);
   updateBoard(b);
   window.scrollTo(0,0);
@@ -545,48 +828,64 @@ function showSheet(which){
 }
 function closeSheet(){$('sheet').hidden=true;}
 
+var formCur='egp', formNotes=[];
+function notesFor(cur){return CUR[cur].notes.slice();}
 function readForm(){
-  return {total:num($('fTotal').value),lo:num($('fLo').value),hi:num($('fHi').value)};
+  return {total:num($('fTotal').value),cur:formCur,notes:formNotes.slice()};
 }
 function validate(v){
   if(!isFinite(v.total)||v.total<=0)return 'اكتب مبلغ التحدي.';
-  if(!isFinite(v.lo)||v.lo<=0)return 'اكتب أقل فئة.';
-  if(!isFinite(v.hi)||v.hi<=0)return 'اكتب أكبر فئة.';
-  if(v.hi<v.lo)return 'أكبر فئة لازم تكون أكبر من أقل فئة.';
-  if(v.total<v.lo)return 'المبلغ الكلي أصغر من الفئة.';
-  var n=cellCount(v.total,v.lo,v.hi);
-  if(n<4)return 'المبلغ صغير على الفئة دي. صغّر الفئة أو كبّر المبلغ.';
-  if(n>300)return 'اللوحة هتطلع '+ar(n)+' خانة، كبيرة أوي. كبّر الفئة أو قلل المبلغ.';
+  if(v.total>500000)return 'المبلغ كبير أوي. خليه ٥٠٠٬٠٠٠ أو أقل.';
+  if(!v.notes.length)return 'اختار فئة واحدة على الأقل.';
   return '';
 }
+function renderNoteChips(){
+  var box=$('noteChips');
+  box.innerHTML=notesFor(formCur).map(function(n){
+    return '<button type="button" data-note="'+n+'"'+(formNotes.indexOf(n)>=0?' class="on"':'')+'>'+ar(n)+'</button>';
+  }).join('');
+}
 function syncChips(){
-  var total=num($('fTotal').value),lo=num($('fLo').value),hi=num($('fHi').value);
+  var total=num($('fTotal').value);
   Array.prototype.forEach.call($('totalChips').children,function(btn){
     btn.classList.toggle('on',num(btn.dataset.total)===total);
   });
-  Array.prototype.forEach.call($('rangeChips').children,function(btn){
-    btn.classList.toggle('on',num(btn.dataset.lo)===lo&&num(btn.dataset.hi)===hi);
+  Array.prototype.forEach.call($('curChips').children,function(btn){
+    btn.classList.toggle('on',btn.dataset.cur===formCur);
   });
+  renderNoteChips();
 }
 function updatePreview(){
   var v=readForm(),err=validate(v),p=$('preview'),e=$('err'),btn=$('startBtn');
   syncChips();
   if(err){p.hidden=true;e.hidden=false;e.textContent=err;btn.disabled=true;return;}
-  p.hidden=false;e.hidden=true;btn.disabled=false;
-  var n=cellCount(v.total,v.lo,v.hi);
-  var cols=colsFor(n);
-  var rows=Math.ceil(n/cols);
-  p.innerHTML='اللوحة هتطلع <b>'+ar(n)+' خانة</b> ('+ar(rows)+' صف × '+ar(cols)+' عمود)، كل خانة من '+ar(v.lo)+' لـ '+ar(v.hi)+' ج.م، والمجموع بالظبط '+fmt(v.total)+' ج.م.';
+  var sym=CUR[v.cur].sym;
+  var notesTxt=v.notes.map(ar).join('، ');
+  var sol=solveBoard(v.total,v.notes);
+  p.hidden=false;e.hidden=true;
+  if(!sol){
+    var alt=nearestTotal(v.total,v.notes);
+    if(alt){
+      p.innerHTML='مبلغ '+fmt(v.total)+' '+sym+' مش بيتقسم على الفئات اللي اختارتها بالظبط. أقرب مبلغ ينفع هو <b>'+fmt(alt.total)+' '+sym+'</b> ('+ar(alt.cells.length)+' خانة).';
+    }else{
+      p.innerHTML='مبلغ '+fmt(v.total)+' '+sym+' مش بيتقسم على الفئات اللي اختارتها. اختار فئات أكتر أو غيّر المبلغ.';
+    }
+    btn.disabled=true;
+    return;
+  }
+  var cols=colsFor(sol.n),rows=Math.ceil(sol.n/cols);
+  btn.disabled=false;
+  p.innerHTML='اللوحة هتطلع <b>'+ar(sol.n)+' خانة</b> ('+ar(rows)+' صف × '+ar(cols)+' عمود) بفئات <b>'+notesTxt+' '+sym+'</b>. كل خانة فئة من دول أو مجموع ٢–٣ منها، والمجموع بالظبط <b>'+fmt(v.total)+' '+sym+'</b>.';
 }
 function openCreate(){
   editing=null;
   $('createForm').reset();
   $('sheetTitle').textContent='تحدي جديد';
-  $('sheetLead').textContent='حدد المبلغ الكلي والفئة، وإحنا نوزع الأرقام على اللوحة.';
+  $('sheetLead').textContent='اختار العملة والفئات والمبلغ، وإحنا نوزع فئات حقيقية على اللوحة.';
   $('startBtn').textContent='ابدأ التحدي';
+  formCur='egp';
+  formNotes=notesFor('egp');
   $('fTotal').value='10000';
-  $('fLo').value='50';
-  $('fHi').value='200';
   $('fName').value='';
   updatePreview();
   showSheet($('createForm'));
@@ -595,9 +894,9 @@ function openEdit(){
   var b=findBoard(current);
   if(!b)return;
   editing=b.id;
-  var s=stats(b);
+  var s=stats(b),sym=symOf(b);
   $('eName').value=b.name;
-  $('eInfo').innerHTML='الهدف '+fmt(b.total)+' ج.م · الفئة من '+ar(b.lo)+' لـ '+ar(b.hi)+' · '+ar(s.done)+' من '+ar(b.cells.length)+' خانة متشطبة.';
+  $('eInfo').innerHTML='الهدف '+fmt(b.total)+' '+sym+' · '+curOf(b).name+' · فئات '+b.notes.map(ar).join('، ')+' · '+ar(s.done)+' من '+ar(b.cells.length)+' خانة متشطبة.';
   var d=$('eDelete');
   d.textContent='حذف اللوحة';
   d.dataset.armed='';
@@ -612,6 +911,41 @@ function deleteBoard(id){
   else renderHome();
 }
 
+/* ---------- theme ---------- */
+var TKEY='hasala.theme';
+function loadTheme(){
+  try{var t=localStorage.getItem(TKEY);return (t==='night'||t==='day'||t==='wood')?t:'wood';}
+  catch(e){return 'wood';}
+}
+function applyTheme(t){
+  document.documentElement.setAttribute('data-theme',t);
+  Array.prototype.forEach.call($('themeChips').children,function(btn){
+    btn.classList.toggle('on',btn.dataset.theme===t);
+  });
+  var meta=document.querySelector('meta[name="theme-color"]');
+  if(meta)meta.setAttribute('content',t==='night'?'#171310':(t==='day'?'#F2F3F5':'#F5E9D8'));
+}
+function setTheme(t){
+  applyTheme(t);
+  try{localStorage.setItem(TKEY,t);}catch(e){}
+}
+
+/* ---------- legacy boards ---------- */
+function migrate(){
+  var changed=false;
+  store.boards.forEach(function(b){
+    if(!b.cur)b.cur='egp';
+    if(!b.notes||!b.notes.length){
+      b.notes=notesFor(b.cur);
+      var none=true;
+      b.cells.forEach(function(c){if(c.d)none=false;});
+      if(none){var cells=makeCells(b.total,b.notes);if(cells)b.cells=cells;}
+      changed=true;
+    }
+    if('lo' in b){delete b.lo;delete b.hi;changed=true;}
+  });
+  if(changed)persist();
+}
 /* ---------- wiring ---------- */
 document.getElementById('sheet').insertAdjacentHTML('beforeend',
   '<form class="card" id="editForm" hidden autocomplete="off">'+
@@ -639,19 +973,37 @@ $('totalChips').addEventListener('click',function(e){
   $('fTotal').value=b.dataset.total;
   updatePreview();
 });
-$('rangeChips').addEventListener('click',function(e){
-  var b=e.target.closest('button[data-lo]');
+$('curChips').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-cur]');
   if(!b)return;
-  $('fLo').value=b.dataset.lo;
-  $('fHi').value=b.dataset.hi;
+  formCur=b.dataset.cur;
+  formNotes=notesFor(formCur);
   updatePreview();
+});
+$('noteChips').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-note]');
+  if(!b)return;
+  var n=+b.dataset.note,i=formNotes.indexOf(n);
+  if(i>=0)formNotes.splice(i,1);else formNotes.push(n);
+  formNotes.sort(function(x,y){return x-y;});
+  updatePreview();
+});
+$('themeChips').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-theme]');
+  if(b)setTheme(b.dataset.theme);
 });
 $('createForm').addEventListener('submit',function(e){
   e.preventDefault();
   var v=readForm();
   if(validate(v))return;
   var name=($('fName').value||'').trim()||('تحدي '+fmt(v.total));
-  var b=newBoard(name,v.total,v.lo,v.hi);
+  var cells=makeCells(v.total,v.notes);
+  if(!cells){
+    var alt=nearestTotal(v.total,v.notes);
+    if(alt){v.total=alt.total;cells=alt.cells;}
+  }
+  if(!cells){$('err').hidden=false;$('err').textContent='مش قادر أقسم المبلغ على الفئات دي.';return;}
+  var b=newBoard(name,v.total,v.cur,v.notes,cells);
   store.boards.unshift(b);
   store.seeded=true;
   persist();
@@ -734,9 +1086,11 @@ window.addEventListener('hashchange',route);
 
 /* ---------- boot ---------- */
 loadStore();
+applyTheme(loadTheme());
+migrate();
 if(!store.seeded){
   if(!store.boards.length){
-    store.boards=[newBoard('تحدي ١٠٬٠٠٠',10000,50,200)];
+    store.boards=[newBoard('تحدي ١٠٬٠٠٠',10000,'egp',notesFor('egp'))];
   }
   store.seeded=true;
   persist();
