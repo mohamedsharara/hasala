@@ -602,58 +602,6 @@ function newBoard(name,total,cur,notes,cells){
           name:name,total:total,cur:cur,notes:notes.slice(),
           cells:cells||makeCells(total,notes),made:Date.now()};
 }
-function fillCells(total,ns,plan){
-  var n=plan.n,base=plan.base,D=plan.D,dp=plan.dp,coins=plan.coins;
-  var rem=D,incs=[],i,c,d,r2,left,target,cand,w,wsum,pick,acc,chosen,ww;
-  for(i=0;i<n;i++){
-    left=n-i;
-    if(rem<=0){incs.push(0);continue;}
-    if(left===1){incs.push(rem);rem=0;continue;}
-    target=rem/left;cand=[];w=[];wsum=0;
-    for(c=0;c<coins.length;c++){
-      d=coins[c];
-      if(d>rem)break;
-      r2=rem-d;
-      if(r2>=dp.length)continue;
-      if(dp[r2]>left-1)continue;
-      ww=1/(1+Math.abs(d-target));
-      cand.push(d);w.push(ww);wsum+=ww;
-    }
-    if(dp[rem]<=left-1){ww=0.85/(1+Math.abs(target));cand.push(0);w.push(ww);wsum+=ww;}
-    if(!cand.length)return null;
-    pick=Math.random()*wsum;acc=0;chosen=cand[cand.length-1];
-    for(c=0;c<cand.length;c++){acc+=w[c];if(pick<=acc){chosen=cand[c];break;}}
-    incs.push(chosen);rem-=chosen;
-  }
-  if(rem!==0)return null;
-  var cells=incs.map(function(d){return {a:base+d,d:false};});
-  var sum=0;
-  for(i=0;i<cells.length;i++)sum+=cells[i].a;
-  if(sum!==total)return null;
-  for(i=cells.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=cells[i];cells[i]=cells[j];cells[j]=t;}
-  return cells;
-}
-function makeCells(total,ns){
-  var plan=solveBoard(total,ns);
-  if(!plan)return null;
-  return fillCells(total,ns,plan);
-}
-function nearestTotal(total,ns){
-  var g=gcdAll(ns),k,T,cells,base=Math.round(total/g)*g;
-  for(k=1;k<=60;k++){
-    T=base+k*g;
-    cells=makeCells(T,ns);
-    if(cells)return {total:T,cells:cells};
-    T=base-k*g;
-    if(T>0){cells=makeCells(T,ns);if(cells)return {total:T,cells:cells};}
-  }
-  return null;
-}
-function newBoard(name,total,cur,notes,cells){
-  return {id:'b'+Math.random().toString(36).slice(2,7)+Date.now().toString(36).slice(-4),
-          name:name,total:total,cur:cur,notes:notes.slice(),
-          cells:cells||makeCells(total,notes),made:Date.now()};
-}
 function findBoard(id){
   for(var i=0;i<store.boards.length;i++)if(store.boards[i].id===id)return store.boards[i];
   return null;
