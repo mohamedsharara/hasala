@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-label="لوحة تحويش">
+  <defs>
+    <linearGradient id="w" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E2BD94"/>
+      <stop offset="1" stop-color="#BE8C58"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#w)"/>
+  <g stroke="#704824" stroke-opacity="0.13" stroke-width="1.4">
+    <path d="M0 0v512M30 0v512M60 0v512M90 0v512M120 0v512M150 0v512M180 0v512M210 0v512M240 0v512M270 0v512M300 0v512M330 0v512M360 0v512M390 0v512M420 0v512M450 0v512M480 0v512M510 0v512"/>
+  </g>
+  <rect x="56" y="56" width="400" height="400" rx="96" fill="#D6A674" stroke="#8A5F33" stroke-width="8"/>
+  <rect x="66" y="66" width="380" height="380" rx="87" fill="none" stroke="#FFF4E0" stroke-opacity="0.43" stroke-width="3"/>
+  <g fill="#FAF1E2">
+    <rect x="100" y="100" width="92" height="92" rx="16"/>
+    <rect x="210" y="100" width="92" height="92" rx="16"/>
+    <rect x="100" y="210" width="92" height="92" rx="16"/>
+    <rect x="210" y="210" width="92" height="92" rx="16"/>
+    <rect x="320" y="210" width="92" height="92" rx="16"/>
+    <rect x="100" y="320" width="92" height="92" rx="16"/>
+    <rect x="210" y="320" width="92" height="92" rx="16"/>
+    <rect x="320" y="320" width="92" height="92" rx="16"/>
+  </g>
+  <rect x="320" y="100" width="92" height="92" rx="16" fill="#BE8E5C"/>
+  <g stroke="#422A14" stroke-width="24" stroke-linecap="round">
+    <path d="M346 126L386 166"/>
+    <path d="M386 126L346 166"/>
+  </g>
+</svg>
