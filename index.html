@@ -321,6 +321,35 @@ h1,h2{margin:0}
 [data-theme="day"] .themebar .tchips{background:rgba(20,40,60,.07)}
 [data-theme="day"] .themebar .tchips button{color:#6B7A88}
 [data-theme="day"] .themebar .tchips button.on{background:#0F7A5A;color:#fff;box-shadow:none}
+
+/* ---------- board log ---------- */
+.topacts{display:flex;gap:6px}
+.tabs{display:flex;gap:6px;margin:0 0 12px;background:rgba(120,80,45,.09);padding:4px;border-radius:12px}
+.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;padding:9px;border-radius:9px;cursor:pointer;font-family:inherit}
+.tabs button.on{background:#FFF9EF;color:#6B4726;box-shadow:0 1px 2px rgba(90,55,25,.18)}
+.logsum{background:#F7EBD8;border-radius:12px;padding:11px 12px;font-size:12.5px;color:#6B4726;margin:0 0 10px;line-height:1.7;font-variant-numeric:tabular-nums}
+.logsum b{color:#533316;font-size:14px}
+.loglist{max-height:48vh;overflow-y:auto;display:flex;flex-direction:column;gap:7px;margin:0 0 12px}
+.logday{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;font-weight:800;color:var(--muted);padding:6px 2px 2px;font-variant-numeric:tabular-nums}
+.logday b{color:#A8631F}
+.logrow{background:#F7EBD8;border-radius:12px;padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logt{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.logh{font-size:13px;font-weight:800;color:var(--ink2);font-variant-numeric:tabular-nums}
+.logd{font-size:12px;color:#6B4726;line-height:1.6}
+.logrow .logh+.logd{flex:1}
+[data-theme="night"] .logrow,[data-theme="night"] .logsum{background:#241D16}
+[data-theme="night"] .logsum{color:#D9C3A2}
+[data-theme="night"] .logsum b,[data-theme="night"] .logh{color:#F6E8D2}
+[data-theme="night"] .logd{color:#D9C3A2}
+[data-theme="night"] .tabs{background:rgba(255,235,205,.08)}
+[data-theme="night"] .tabs button.on{background:#C08134;color:#1D1712;box-shadow:none}
+[data-theme="day"] .logrow,[data-theme="day"] .logsum{background:#F3F7F9}
+[data-theme="day"] .logsum{color:#3B4B59}
+[data-theme="day"] .logsum b,[data-theme="day"] .logh{color:#12202C}
+[data-theme="day"] .logd{color:#3B4B59}
+[data-theme="day"] .logday b{color:#0F7A5A}
+[data-theme="day"] .tabs{background:rgba(20,40,60,.07)}
+[data-theme="day"] .tabs button.on{background:#0F7A5A;color:#fff;box-shadow:none}
 </style>
 </head>
 <body>
@@ -351,7 +380,10 @@ h1,h2{margin:0}
   <section id="viewBoard" class="view" hidden>
     <div class="top">
       <button class="back" id="backBtn" type="button">→ لوحاتي</button>
-      <button class="back" id="editBtn" type="button">تعديل</button>
+      <div class="topacts">
+        <button class="back" id="logBtn" type="button">السجل</button>
+        <button class="back" id="editBtn" type="button">تعديل</button>
+      </div>
     </div>
 
     <div class="stats">
@@ -601,9 +633,11 @@ function nearestTotal(total,ns){
   return null;
 }
 function newBoard(name,total,cur,notes,cells){
-  return {id:'b'+Math.random().toString(36).slice(2,7)+Date.now().toString(36).slice(-4),
-          name:name,total:total,cur:cur,notes:notes.slice(),
-          cells:cells||makeCells(total,notes),made:Date.now()};
+  var b={id:'b'+Math.random().toString(36).slice(2,7)+Date.now().toString(36).slice(-4),
+         name:name,total:total,cur:cur,notes:notes.slice(),
+         cells:cells||makeCells(total,notes),made:Date.now()};
+  b.log=[{t:b.made,type:'create',total:total,cur:cur,notes:notes.slice()}];
+  return b;
 }
 function findBoard(id){
   for(var i=0;i<store.boards.length;i++)if(store.boards[i].id===id)return store.boards[i];
@@ -777,6 +811,7 @@ function showSheet(which){
   $('sheet').hidden=false;
   $('createForm').hidden=(which!==$('createForm'));
   $('editForm').hidden=(which!==$('editForm'));
+  $('logForm').hidden=(which!==$('logForm'));
   $('sheet').scrollTop=0;
 }
 function closeSheet(){$('sheet').hidden=true;}
@@ -850,9 +885,10 @@ function openEdit(){
   var b=findBoard(current);
   if(!b)return;
   editing=b.id;
-  var s=stats(b),sym=symOf(b);
+  editCur=b.cur||'egp';
+  editNotes=(b.notes||notesFor(editCur)).slice();
   $('eName').value=b.name;
-  $('eInfo').innerHTML='الهدف '+fmt(b.total)+' '+sym+' · '+curOf(b).name+' · فئات '+b.notes.map(ar).join('، ')+' · '+ar(s.done)+' من '+ar(b.cells.length)+' خانة متشطبة.';
+  updateEdit();
   var d=$('eDelete');
   d.textContent='حذف اللوحة';
   d.dataset.armed='';
@@ -899,23 +935,200 @@ function migrate(){
       changed=true;
     }
     if('lo' in b){delete b.lo;delete b.hi;changed=true;}
+    if(!b.log||!b.log.length){logFor(b);changed=true;}
+    if(!b.deps){
+      b.deps=[];
+      b.cells.forEach(function(c,i){if(c.d)b.deps.push({t:b.made||Date.now(),a:c.a,i:i,old:1});});
+      changed=true;
+    }
   });
   if(changed)persist();
+}
+/* ---------- changing denominations later + board log ---------- */
+var MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+function arDate(ts){
+  var d=new Date(ts||Date.now());
+  var h=d.getHours(),m=d.getMinutes(),suf=h<12?'ص':'م',h12=h%12;
+  if(h12===0)h12=12;
+  return ar(d.getDate())+' '+MONTHS[d.getMonth()]+' '+ar(d.getFullYear())+'، '+ar(h12)+':'+ar(('0'+m).slice(-2))+' '+suf;
+}
+function logFor(b){
+  if(!b.log||!b.log.length){
+    b.log=[{t:b.made||Date.now(),type:'create',total:b.total,cur:b.cur||'egp',notes:(b.notes||[]).slice()}];
+  }
+  return b.log;
+}
+function addLog(b,e){logFor(b);e.t=Date.now();b.log.push(e);}
+function splitBoard(b){
+  var kept=0,keptN=0,leftN=0,i,c;
+  for(i=0;i<b.cells.length;i++){
+    c=b.cells[i];
+    if(c.d){kept+=c.a;keptN++;}else leftN++;
+  }
+  return {kept:kept,keptN:keptN,leftN:leftN,remaining:b.total-kept};
+}
+function cellsForCount(total,ns,n){
+  if(n<=0)return total===0?[]:null;
+  var p=planFor(total,ns,n,false);
+  if(!p.ok)p=planFor(total,ns,n,true);
+  if(!p.ok)return null;
+  var cells=null,tries=0;
+  while(!cells&&tries++<8)cells=fillCells(total,ns,p);
+  return cells;
+}
+function noteSuggestions(remaining,ns,n){
+  var out=[],all=notesFor(editCur),i,tryNs;
+  for(i=0;i<all.length;i++){
+    if(ns.indexOf(all[i])>=0)continue;
+    tryNs=ns.concat([all[i]]).sort(function(a,b){return a-b;});
+    if(cellsForCount(remaining,tryNs,n))out.push(all[i]);
+  }
+  return out;
+}
+function renderEditChips(){
+  var i,html='',ns=notesFor(editCur),h2='';
+  for(i=0;i<CURKEYS.length;i++){
+    html+='<button type="button" data-ecur="'+CURKEYS[i]+'"'+(CURKEYS[i]===editCur?' class="on"':'')+'>'+CUR[CURKEYS[i]].name+'</button>';
+  }
+  $('eCurChips').innerHTML=html;
+  for(i=0;i<ns.length;i++){
+    h2+='<button type="button" data-enote="'+ns[i]+'"'+(editNotes.indexOf(ns[i])>=0?' class="on"':'')+'>'+ar(ns[i])+'</button>';
+  }
+  $('eNoteChips').innerHTML=h2;
+}
+function updateEdit(){
+  var b=findBoard(editing);
+  if(!b)return;
+  renderEditChips();
+  var p=$('eInfo'),e=$('eErr'),btn=$('eSave');
+  var sym=CUR[editCur].sym,bsym=symOf(b);
+  var sp=splitBoard(b);
+  var curChanged=editCur!==(b.cur||'egp');
+  var notesChanged=editNotes.join(',')!==(b.notes||[]).join(',');
+  var head='المبلغ الكلي ثابت على <b>'+fmt(b.total)+' '+bsym+'</b>. ';
+  if(sp.keptN)head+=ar(sp.keptN)+' خانة متشطبة (<b>'+fmt(sp.kept)+' '+bsym+'</b>) مش هتتغير. ';
+  if(!notesChanged&&!curChanged){
+    p.hidden=false;e.hidden=true;btn.disabled=false;
+    p.innerHTML=head+'الفئات والعملة زي ما هما.';
+    return;
+  }
+  if(!editNotes.length){
+    p.hidden=true;e.hidden=false;e.textContent='اختار فئة واحدة على الأقل.';btn.disabled=true;return;
+  }
+  var cells=cellsForCount(sp.remaining,editNotes,sp.leftN);
+  if(!cells){
+    var sug=noteSuggestions(sp.remaining,editNotes,sp.leftN);
+    p.hidden=true;e.hidden=false;btn.disabled=true;
+    var msg='الفاضل '+fmt(sp.remaining)+' '+sym+' مش بيتقسم على الفئات اللي اختارتها في '+ar(sp.leftN)+' خانة.';
+    if(sug.length)msg+=' لو ضفت فئة '+sug.map(ar).join(' أو ')+' ينفع.';
+    else msg+=' ارجع للفئات القديمة أو غيّر مبلغ التحدي.';
+    e.textContent=msg;
+    return;
+  }
+  p.hidden=false;e.hidden=true;btn.disabled=false;
+  var txt=head;
+  if(sp.leftN)txt+=ar(sp.leftN)+' خانة فاضلة هتتوزع على الفئات الجديدة ('+editNotes.map(ar).join('، ')+' '+sym+') والمجموع هيفضل بالظبط <b>'+fmt(b.total)+' '+bsym+'</b>.';
+  else txt+='اللوحة كاملة، مفيش خانات فاضلة تتوزع.';
+  if(curChanged)txt+='<br>العملة هتتغير لـ '+CUR[editCur].name+' والأرقام هتتعاد على العملة الجديدة.';
+  p.innerHTML=txt;
+}
+function logText(e){
+  var t='',d='';
+  if(e.type==='create'){
+    t='اتعملت اللوحة';
+    d=fmt(e.total)+' '+CUR[e.cur||'egp'].sym+' · فئات '+((e.notes||[]).map(ar).join('، '));
+  }else if(e.type==='notes'){
+    t='الفئات اتغيرت';
+    d='من '+(e.from||[]).map(ar).join('، ')+' لـ '+(e.to||[]).map(ar).join('، ')+(e.kept?' · '+ar(e.kept)+' خانة متشطبة فضلت زي ما هي':'');
+  }else if(e.type==='rename'){
+    t='الاسم اتغير';
+    d='من «'+esc(e.from)+'» لـ «'+esc(e.to)+'»';
+  }else if(e.type==='cur'){
+    t='العملة اتغيرت';
+    d='من '+CUR[e.from].name+' لـ '+CUR[e.to].name+(e.kept?' · '+ar(e.kept)+' خانة متشطبة فضلت زي ما هي':'');
+  }
+  return '<div class="logh">'+t+'</div><div class="logd">'+d+'</div>';
+}
+function renderLog(){
+  var b=findBoard(current);
+  if(!b)return;
+  var log=logFor(b),html='',i;
+  for(i=log.length-1;i>=0;i--){
+    html+='<div class="logrow"><div class="logt">'+arDate(log[i].t)+'</div>'+logText(log[i])+'</div>';
+  }
+  $('logEdits').innerHTML=html||'<p class="logd">لسه مفيش تعديلات.</p>';
+  $('logDeps').innerHTML=renderDeps(b);
+}
+function openLog(){renderLog();showSheet($('logForm'));}
+/* ---------- deposit log ---------- */
+function depsFor(b){if(!b.deps)b.deps=[];return b.deps;}
+function addDep(b,i,amt){depsFor(b).push({t:Date.now(),a:amt,i:i});}
+function removeDep(b,i){
+  var d=depsFor(b),k;
+  for(k=d.length-1;k>=0;k--)if(d[k].i===i){d.splice(k,1);return;}
+}
+function dayKey(ts){var d=new Date(ts);return d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();}
+function dayLabel(ts){var d=new Date(ts);return ar(d.getDate())+' '+MONTHS[d.getMonth()]+' '+ar(d.getFullYear());}
+function arTime(ts){
+  var d=new Date(ts),h=d.getHours(),m=d.getMinutes(),suf=h<12?'ص':'م',h12=h%12;
+  if(h12===0)h12=12;
+  return ar(h12)+':'+ar(('0'+m).slice(-2))+' '+suf;
+}
+function renderDeps(b){
+  var deps=depsFor(b).slice().sort(function(x,y){return (y.t||0)-(x.t||0);});
+  var total=0,i,d,key,label,daySum=0,buf=[],html='',sym=symOf(b);
+  for(i=0;i<deps.length;i++)total+=deps[i].a;
+  html+='<div class="logsum">اتحوّش <b>'+fmt(total)+' '+sym+'</b> من '+fmt(b.total)+' '+sym+' · '+ar(deps.length)+' إيداع</div>';
+  var cur='~';
+  var flush=function(){
+    if(!buf.length)return;
+    html+='<div class="logday"><span>'+label+'</span><b>'+fmt(daySum)+' '+sym+'</b></div>'+buf.join('');
+    buf=[];daySum=0;
+  };
+  for(i=0;i<deps.length;i++){
+    d=deps[i];
+    key=d.old?'old':dayKey(d.t);
+    if(key!==cur){
+      flush();
+      cur=key;
+      label=d.old?'قبل تشغيل السجل':dayLabel(d.t);
+    }
+    daySum+=d.a;
+    buf.push('<div class="logrow"><div class="logt">'+(d.old?'—':arTime(d.t))+'</div><div class="logh">+'+fmt(d.a)+' '+sym+'</div></div>');
+  }
+  flush();
+  if(!deps.length)html+='<p class="logd">لسه مفيش إيداعات.</p>';
+  return html;
 }
 /* ---------- wiring ---------- */
 document.getElementById('sheet').insertAdjacentHTML('beforeend',
   '<form class="card" id="editForm" hidden autocomplete="off">'+
     '<h2>تعديل اللوحة</h2>'+
-    '<p class="lead">غيّر الاسم بس. علامات اللوحة والأرقام بتفضل زي ما هي.</p>'+
+    '<p class="lead">الاسم، العملة، والفئات. مبلغ التحدي بيفضل زي ما هو، والخانات اللي شطبتها مش بتتغير.</p>'+
     '<label class="f"><span>اسم اللوحة</span><input id="eName" type="text" maxlength="40"></label>'+
+    '<div class="f"><span>العملة</span><div class="chips" id="eCurChips"></div></div>'+
+    '<div class="f"><span>الفئات</span><div class="chips notes" id="eNoteChips"></div></div>'+
     '<p class="preview" id="eInfo"></p>'+
+    '<p class="err" id="eErr" hidden></p>'+
     '<div class="row">'+
       '<button type="button" class="ghost" id="eCancel">رجوع</button>'+
-      '<button type="submit" class="primary">حفظ الاسم</button>'+
+      '<button type="submit" class="primary" id="eSave">حفظ التعديلات</button>'+
     '</div>'+
     '<div class="row" style="margin-top:9px">'+
+      '<button type="button" class="ghost" id="eLog">السجل</button>'+
       '<button type="button" class="ghost" id="eDelete" style="color:#A4432C;border-color:rgba(164,67,44,.32)">حذف اللوحة</button>'+
     '</div>'+
+  '</form>'+
+  '<form class="card" id="logForm" hidden autocomplete="off">'+
+    '<h2>سجل اللوحة</h2>'+
+    '<p class="lead">الأحدث الأول. الإيداعات لوحدها، والتعديلات لوحدها.</p>'+
+    '<div class="tabs" id="logTabs">'+
+      '<button type="button" data-tab="deps" class="on">الإيداعات</button>'+
+      '<button type="button" data-tab="edits">التعديلات</button>'+
+    '</div>'+
+    '<div class="loglist" id="logDeps"></div>'+
+    '<div class="loglist" id="logEdits" hidden></div>'+
+    '<div class="row"><button type="button" class="ghost" id="lClose">رجوع</button></div>'+
   '</form>');
 $('newBtn').addEventListener('click',openCreate);
 $('cancelBtn').addEventListener('click',closeSheet);
@@ -980,11 +1193,26 @@ $('editForm').addEventListener('submit',function(e){
   var b=findBoard(editing);
   if(!b)return;
   var name=($('eName').value||'').trim();
-  if(name)b.name=name;
+  var sp=splitBoard(b);
+  var oldCur=b.cur||'egp',oldNotes=(b.notes||[]).slice();
+  var curChanged=editCur!==oldCur;
+  var notesChanged=editNotes.join(',')!==oldNotes.join(',');
+  var cells=null,i,it;
+  if(notesChanged||curChanged){
+    if(!editNotes.length)return;
+    cells=cellsForCount(sp.remaining,editNotes,sp.leftN);
+    if(!cells)return;
+  }
+  if(name&&name!==b.name){addLog(b,{type:'rename',from:b.name,to:name});b.name=name;}
+  if(curChanged){addLog(b,{type:'cur',from:oldCur,to:editCur,kept:sp.keptN});b.cur=editCur;}
+  if(notesChanged){addLog(b,{type:'notes',from:oldNotes,to:editNotes.slice(),kept:sp.keptN});b.notes=editNotes.slice();}
+  if(cells){
+    it=0;
+    for(i=0;i<b.cells.length;i++)if(!b.cells[i].d)b.cells[i].a=cells[it++].a;
+  }
   persist();
   closeSheet();
-  $('bName').textContent=b.name;
-  renderHome();
+  openBoard(b);
 });
 $('eCancel').addEventListener('click',closeSheet);
 $('eDelete').addEventListener('click',function(){
@@ -999,6 +1227,30 @@ $('eDelete').addEventListener('click',function(){
   deleteBoard(id);
 });
 
+$('eCurChips').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-ecur]');
+  if(!b)return;
+  if(b.dataset.ecur!==editCur){editCur=b.dataset.ecur;editNotes=notesFor(editCur);}
+  updateEdit();
+});
+$('eNoteChips').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-enote]');
+  if(!b)return;
+  var n=+b.dataset.enote,i=editNotes.indexOf(n);
+  if(i>=0)editNotes.splice(i,1);else editNotes.push(n);
+  editNotes.sort(function(x,y){return x-y;});
+  updateEdit();
+});
+$('logBtn').addEventListener('click',openLog);
+$('logTabs').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-tab]');
+  if(!b)return;
+  Array.prototype.forEach.call($('logTabs').children,function(x){x.classList.toggle('on',x===b);});
+  $('logDeps').hidden=(b.dataset.tab!=='deps');
+  $('logEdits').hidden=(b.dataset.tab!=='edits');
+});
+$('eLog').addEventListener('click',openLog);
+$('lClose').addEventListener('click',closeSheet);
 $('backBtn').addEventListener('click',function(){location.hash='#/';openHome();});
 $('editBtn').addEventListener('click',openEdit);
 
@@ -1012,7 +1264,8 @@ $('grid').addEventListener('click',function(e){
   c.d=!c.d;
   btn.classList.toggle('on',c.d);
   btn.setAttribute('aria-pressed',c.d?'true':'false');
-  if(c.d){btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');}
+  if(c.d){btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');addDep(b,+btn.dataset.i,c.a);}
+  else{removeDep(b,+btn.dataset.i);}
   persist();
   var s=updateBoard(b);
   if(s.done){
