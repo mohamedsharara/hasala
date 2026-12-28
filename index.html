@@ -469,7 +469,7 @@ h1,h2{margin:0}
 var KEY='hasala.v2';
 var AR='٠١٢٣٤٥٦٧٨٩';
 var store={v:2,seeded:false,boards:[]};
-var current=null, confirmDel=null, editing=null, celebrated={};
+var current=null, confirmDel=null, editing=null, celebrated={}, editCur='egp', editNotes=[];
 
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
