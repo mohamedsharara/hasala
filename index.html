@@ -823,9 +823,12 @@ function updatePreview(){
     btn.disabled=true;
     return;
   }
-  var cols=colsFor(sol.n),rows=Math.ceil(sol.n/cols);
+  var cols=colsFor(sol.n),rows=Math.ceil(sol.n/cols),last=sol.n-(rows-1)*cols;
+  var layout=(last===cols)
+    ? ar(rows)+' صف × '+ar(cols)+' عمود'
+    : ar(cols)+' أعمدة و '+ar(rows)+' صفوف (آخر صف فيه '+ar(last)+(last===1?' خانة':' خانات')+')';
   btn.disabled=false;
-  p.innerHTML='اللوحة هتطلع <b>'+ar(sol.n)+' خانة</b> ('+ar(rows)+' صف × '+ar(cols)+' عمود) بفئات <b>'+notesTxt+' '+sym+'</b>. كل خانة فئة من دول أو مجموع ٢–٣ منها، والمجموع بالظبط <b>'+fmt(v.total)+' '+sym+'</b>.';
+  p.innerHTML='اللوحة هتطلع <b>'+ar(sol.n)+' خانة</b> ('+layout+') بفئات <b>'+notesTxt+' '+sym+'</b>. كل خانة فئة من دول أو مجموع ٢–٣ منها، والمجموع بالظبط <b>'+fmt(v.total)+' '+sym+'</b>.';
 }
 function openCreate(){
   editing=null;
@@ -835,7 +838,7 @@ function openCreate(){
   $('startBtn').textContent='ابدأ التحدي';
   formCur='egp';
   formNotes=notesFor('egp');
-  $('fTotal').value='10000';
+  $('fTotal').value=ar('10000');
   $('fName').value='';
   updatePreview();
   showSheet($('createForm'));
@@ -915,12 +918,19 @@ $('newBtn').addEventListener('click',openCreate);
 $('cancelBtn').addEventListener('click',closeSheet);
 $('sheet').addEventListener('click',function(e){if(e.target===$('sheet'))closeSheet();});
 
+$('fTotal').addEventListener('input',function(){
+  var el=$('fTotal'),v=el.value,a=ar(v);
+  if(a===v)return;
+  var pos=el.selectionStart;
+  el.value=a;
+  try{el.setSelectionRange(pos,pos);}catch(e){}
+});
 $('createForm').addEventListener('input',updatePreview);
 $('createForm').addEventListener('change',updatePreview);
 $('totalChips').addEventListener('click',function(e){
   var b=e.target.closest('button[data-total]');
   if(!b)return;
-  $('fTotal').value=b.dataset.total;
+  $('fTotal').value=ar(b.dataset.total);
   updatePreview();
 });
 $('curChips').addEventListener('click',function(e){
