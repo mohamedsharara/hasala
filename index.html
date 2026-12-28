@@ -585,13 +585,15 @@ function makeCells(total,ns){
   return fillCells(total,ns,plan);
 }
 function nearestTotal(total,ns){
-  var g=gcdAll(ns),k,T,cells,base=Math.round(total/g)*g;
+  var g=gcdAll(ns),k,lo,hi,cells,base=Math.round(total/g)*g;
+  cells=makeCells(base,ns);
+  if(cells)return {total:base,cells:cells};
   for(k=1;k<=60;k++){
-    T=base+k*g;
-    cells=makeCells(T,ns);
-    if(cells)return {total:T,cells:cells};
-    T=base-k*g;
-    if(T>0){cells=makeCells(T,ns);if(cells)return {total:T,cells:cells};}
+    lo=base-k*g;
+    if(lo>0){cells=makeCells(lo,ns);if(cells)return {total:lo,cells:cells};}
+    hi=base+k*g;
+    cells=makeCells(hi,ns);
+    if(cells)return {total:hi,cells:cells};
   }
   return null;
 }
